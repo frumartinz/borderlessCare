@@ -25,9 +25,14 @@ export default function Navbar() {
           <div className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-900 text-accent-500">
             <Heart size={24} className="fill-accent-500" />
           </div>
-          <span className="text-xl font-bold tracking-tight text-brand-900">
-            Borderless Care
-          </span>
+          <div className="flex flex-col leading-tight">
+            <span className="text-xl font-bold tracking-tight text-brand-900">
+              Borderless Care
+            </span>
+            <span className="text-xs font-semibold uppercase tracking-wider text-brand-900/80">
+              Foundation
+            </span>
+          </div>
         </Link>
 
         {/* Desktop Links */}
