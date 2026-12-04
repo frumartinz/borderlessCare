@@ -1,6 +1,36 @@
+"use client";
+
+import { useState, FormEvent } from "react";
 import { Mail, Phone, MapPin, Send, Globe, Printer } from "lucide-react";
 
 export default function Contact() {
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
+  const [email, setEmail] = useState("");
+  const [subject, setSubject] = useState("General Inquiry");
+  const [message, setMessage] = useState("");
+
+  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+
+    const fullName = `${firstName.trim()} ${lastName.trim()}`.trim();
+    const emailSubject = encodeURIComponent(
+      `[${subject}] Message from ${fullName || "Website Visitor"}`
+    );
+    const emailBody = encodeURIComponent(
+      [
+        `Name: ${fullName}`,
+        `Email: ${email.trim()}`,
+        `Subject: ${subject}`,
+        "",
+        "Message:",
+        message.trim(),
+      ].join("\n")
+    );
+
+    window.location.href = `mailto:borderlesscarefoundation@gmail.com?subject=${emailSubject}&body=${emailBody}`;
+  }
+
   return (
     <div className="min-h-screen bg-[#F9FBF9]">
       {/* Page Header */}
@@ -109,7 +139,7 @@ export default function Contact() {
           {/* Contact Form */}
           <div className="rounded-3xl border border-[#228B22]/15 bg-white p-8 shadow-md">
             <h3 className="mb-6 text-2xl font-bold text-[#113B1E]">Send us a message</h3>
-            <form className="space-y-5">
+            <form onSubmit={handleSubmit} className="space-y-5">
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div>
                   <label
@@ -121,6 +151,10 @@ export default function Contact() {
                   <input
                     type="text"
                     id="firstName"
+                    name="firstName"
+                    required
+                    value={firstName}
+                    onChange={(e) => setFirstName(e.target.value)}
                     className="w-full rounded-lg border border-gray-300 bg-[#F9FBF9] px-4 py-3 text-base text-gray-900 focus:border-[#228B22] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#228B22]/25"
                     placeholder="John"
                   />
@@ -135,6 +169,10 @@ export default function Contact() {
                   <input
                     type="text"
                     id="lastName"
+                    name="lastName"
+                    required
+                    value={lastName}
+                    onChange={(e) => setLastName(e.target.value)}
                     className="w-full rounded-lg border border-gray-300 bg-[#F9FBF9] px-4 py-3 text-base text-gray-900 focus:border-[#228B22] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#228B22]/25"
                     placeholder="Doe"
                   />
@@ -151,6 +189,10 @@ export default function Contact() {
                 <input
                   type="email"
                   id="email"
+                  name="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
                   className="w-full rounded-lg border border-gray-300 bg-[#F9FBF9] px-4 py-3 text-base text-gray-900 focus:border-[#228B22] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#228B22]/25"
                   placeholder="john@example.com"
                 />
@@ -165,12 +207,15 @@ export default function Contact() {
                 </label>
                 <select
                   id="subject"
+                  name="subject"
+                  value={subject}
+                  onChange={(e) => setSubject(e.target.value)}
                   className="w-full rounded-lg border border-gray-300 bg-[#F9FBF9] px-4 py-3 text-base text-gray-900 focus:border-[#228B22] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#228B22]/25"
                 >
-                  <option>General Inquiry</option>
-                  <option>Volunteering</option>
-                  <option>Partnership</option>
-                  <option>Donation</option>
+                  <option value="General Inquiry">General Inquiry</option>
+                  <option value="Volunteering">Volunteering</option>
+                  <option value="Partnership">Partnership</option>
+                  <option value="Donation">Donation</option>
                 </select>
               </div>
 
@@ -183,14 +228,18 @@ export default function Contact() {
                 </label>
                 <textarea
                   id="message"
+                  name="message"
                   rows={4}
+                  required
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
                   className="w-full rounded-lg border border-gray-300 bg-[#F9FBF9] px-4 py-3 text-base text-gray-900 focus:border-[#228B22] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#228B22]/25"
                   placeholder="How can we help you?"
                 ></textarea>
               </div>
 
               <button
-                type="button"
+                type="submit"
                 className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#228B22] px-6 py-4 text-base font-bold text-white shadow-md transition hover:bg-[#113B1E]"
               >
                 Send Message <Send size={18} />
